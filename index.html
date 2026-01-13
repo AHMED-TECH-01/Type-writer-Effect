@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Typing with Audio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="typing-demo" id="typing-text"></div>
+  <audio id="typing-audio" src="ahmed's-audio.mp3"></audio>
+
+  <script>
+    const textElement = document.getElementById('typing-text');
+    const audio = document.getElementById('typing-audio');
+
+    const sentences = [
+      "Ahmed Raza BSCS Full Stack Developer",
+      "Creating Modern Websites with Passion",
+      "Loving Coding and Problem Solving",
+      "Turning Ideas into Reality with Code",
+      "Building Scalable and Efficient Apps"
+    ];
+
+    let started = false;
+
+    document.addEventListener('click', () => {
+      if (!started) {
+        started = true;
+        audio.play();
+        startTypingCycle();
+      }
+    });
+
+    function startTypingCycle() {
+      let i = 0;
+
+      function typeSentence(sentence, callback) {
+        let index = 0;
+        textElement.textContent = "";
+
+        const typingInterval = setInterval(() => {
+          if (index < sentence.length) {
+            textElement.textContent += sentence[index];
+            index++;
+          } else {
+            clearInterval(typingInterval);
+            setTimeout(callback, 1000);
+          }
+        }, 100);
+      }
+
+      function deleteSentence(callback) {
+        const sentence = textElement.textContent;
+        let index = sentence.length;
+
+        const deletingInterval = setInterval(() => {
+          if (index > 0) {
+            textElement.textContent = sentence.slice(0, index - 1);
+            index--;
+          } else {
+            clearInterval(deletingInterval);
+            setTimeout(callback, 500);
+          }
+        }, 50); 
+      }
+
+      function nextSentence() {
+        typeSentence(sentences[i], () => {
+          deleteSentence(() => {
+            i = (i + 1) % sentences.length;
+            nextSentence();
+          });
+        });
+      }
+
+      nextSentence();
+    }
+  </script>
+</body>
+</html>

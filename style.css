@@ -1,0 +1,31 @@
+body {
+  background-color: #AFCBFF;
+  margin: 0;
+  height: 100vh;
+  font-family: monospace;
+  display: grid;
+  place-items: center;
+}
+
+.typing-demo {
+  font-size: 2em;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid black;
+}
+
+.typing-demo::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background-color: black;
+  animation: blink 0.7s step-end infinite;
+  vertical-align: bottom;
+}
+
+@keyframes blink {
+  50% { 
+    background-color: transparent; 
+  }
+}
